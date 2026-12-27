@@ -2,6 +2,8 @@
 
 **IL LABS · [virtax holiday hackathon](https://virtax.dev/hackathon/) · 2026–2027**
 
+[Watch or download the 88-second demo](https://github.com/hibi89/virtax-holiday-hackathon-2026-2027/releases/tag/v1.0.0) · English captions · AI-generated narration by IL LABS VOICE using Supertonic 3.
+
 Two networks are named **preview-42**. One expired an hour ago. The other still has two hours left. Which one would you delete?
 
 LOWTIDE reviews temporary networks by their full virtax IDs. If a teammate puts a hold on any candidate after review, LOWTIDE checks the whole plan before removing the first network. In this run, that meant stopping with **zero deletions**.
