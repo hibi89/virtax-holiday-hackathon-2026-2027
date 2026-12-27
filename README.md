@@ -31,6 +31,8 @@ The names and expiry times are example inputs. The IDs and operation results cam
 
 [Inspect the full receipt](evidence/Receipt.json) · [See the final inventory](evidence/6-verified.png) · [Read the integration test](check.py)
 
+Run `python3 verify_example.py` to check the saved example for internal consistency with Python alone. For a new live run, follow the steps below.
+
 ## Run the lab
 
 Linux x86_64 with Python 3.10+, iproute2, util-linux, curl, tar and unprivileged user/network namespaces. Windows can use Python and WSL2 with an Ubuntu distribution named Ubuntu. Run the following in Linux or Ubuntu as an ordinary user. Use a new folder. Leave host settings intact if namespaces are unavailable.
