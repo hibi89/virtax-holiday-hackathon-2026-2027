@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lowtide • virtax lease review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 16% 45%,#0d2734,transparent 55%),#07131e;color:#eff8ff;font:clamp(15px,1.15vw,23px) Arial,sans-serif;--mint:#6ff3cc;--dim:#9db4c6;--edge:#264050;--gold:#ffbe70}main,nav{width:min(88%,1640px);margin:auto}nav,header,footer,.line,.actions,.id{display:flex;align-items:center;justify-content:space-between;gap:1em}nav{height:5em;border-bottom:1px solid var(--edge)}b{letter-spacing:.17em}nav svg{width:2.2em;vertical-align:middle;margin-right:.6em}small,.mono,label{font: .78em Consolas,monospace;letter-spacing:.08em;color:var(--dim)}header{margin:2.2em 0 1.7em}h1{font-size:2.8em;letter-spacing:-.05em;margin:.23em 0 .15em}p{color:var(--dim);margin:0;line-height:1.45}strong{color:var(--mint);font-weight:normal}.grid{display:grid;grid-template-columns:37% 1fr;gap:1.2em}section,dialog{background:#0e202e;border:1px solid var(--edge);border-radius:1em;overflow:hidden;color:inherit}.chart{position:relative;background:linear-gradient(145deg,#0d303b,#091b2b);min-height:21.8em}.chart svg{position:absolute;width:100%;height:100%;inset:0}.caption{position:absolute;top:1.4em;left:1.5em}.bottom{top:auto;bottom:1.3em}.panel{display:flex;flex-direction:column}.line,footer{padding:1.2em 1.45em}#list{flex:1}.row{display:grid;grid-template-columns:1.5em 1.3fr .8fr .85fr;align-items:center;gap:.7em;padding:.9em 1.5em;border-top:1px solid var(--edge)}.row:hover,.row:focus{background:#173746}.row small{display:block;margin-top:.34em;letter-spacing:.03em}.pill{font-size:.8em;justify-self:end;padding:.38em .72em;border:1px solid;border-radius:2em}.badge{font:bold .8em Consolas;border:1px solid;border-radius:50%;display:grid;place-items:center;width:2em;height:2em}.pick{background:#282b2c;box-shadow:inset .18em 0 var(--gold)}footer{border-top:1px solid var(--edge);background:#0a1b28;flex-wrap:wrap}button,input{font:inherit;color:inherit;border:1px solid #3c586a;background:#102738;border-radius:.55em;padding:.75em 1.1em}button{cursor:pointer;font-weight:bold;font-size:.88em}button:hover{filter:brightness(1.23)}button:active{transform:scale(.96)}button:disabled{opacity:.65;cursor:wait}.main{background:var(--mint);color:#06291f;border-color:transparent}.warn{background:var(--gold);color:#261e14}#log{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2em}article{padding:1em 0;border-top:1px solid var(--edge);font-size:.95em}article div{margin-top:.5em}.space{padding:1.35em 0 .8em}.empty{padding:2em 1.5em}dialog{padding:2em}dialog::backdrop{background:#0009}input{display:block;margin:.4em 0 1em}#error{color:salmon}.dot{color:var(--mint)}.id{font-size:.9em}button:focus-visible{outline:3px solid white;outline-offset:3px}
+@media(max-width:960px){main,nav{width:94%}.grid{grid-template-columns:1fr}.chart{min-height:16em}h1{font-size:2.1em}header{margin:1.3em 0}.id,nav small{display:none}.row{padding:1em .7em;gap:.5em;font-size:.9em}.line,footer{padding:1em}.actions{gap:.45em}button{padding:.72em .8em}#log{grid-template-columns:1fr;gap:0}.caption{font-size:.65em;left:1em}.bottom{bottom:.6em}nav{height:4em}nav b{font-size:.9em}nav svg{width:1.7em}}
+</style>
+<nav><b><svg viewBox="0 0 48 36" fill="none" stroke="#6ff3cc" stroke-width="5"><path d="M2 10Q13 0 24 10T46 10M2 20Q13 10 24 20T46 20M2 30Q13 20 24 30T46 30"/></svg>LOWTIDE</b><div class="actions"><small><span class="dot">●</span> virtax 0.1.22 / ISOLATED LAB</small><button id="new">+ New lease</button><button id="reset">Reset lab</button></div></nav>
+<main><header><div aria-live="polite"><small><strong>NETWORK LEASES</strong>　 /　 <span id="phase">CONNECTING</span></small><h1 id="title">Connecting to virtax…</h1><p id="sub"></p></div><div class="id mono">LOCAL CONTROL　/　LT–01</div></header>
+<div class="grid"><section class="chart"><svg viewBox="0 0 500 380" aria-hidden="true" id="map"></svg><small class="caption">01 / LEASE MAP</small><small class="caption bottom">SCHEMATIC</small></section>
+<section class="panel"><div class="line"><span>Network inventory</span><small id="count"></small></div><div id="list"></div><footer><small id="hint"></small><div class="actions" id="buttons"></div></footer></section></div>
+<p role="alert" id="error"></p><div class="line space"><small>CONTROL LOG　 /　 UTC</small><small>virtax-control + vx</small></div><div id="log"></div></main>
+<dialog><form><h2>New network lease</h2><label>NAME<input id="name" required pattern="[a-z][a-z0-9\-]{0,23}" value="preview-01"></label><label>MINUTES<input type="number" required min="1" max="1440" id="minutes" value="60"></label><button type="button" onclick="this.closest('dialog').close()">Cancel</button> <button class="main">Create lease</button></form></dialog>
+<script>
+const $=id=>document.getElementById(id),dialog=document.querySelector('dialog'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let s={},busy=false
+const colors={expired:'#ffbe70',live:'#6ff3cc',hold:'#a2b6ff'},color=r=>colors[r.status]||'#aac0d0'
+function render(){
+const {stage:k,rows:r,plan:p}=s,n=p.length,dup=new Set(r.map(x=>x.name)).size<r.length
+const copy={
+empty:['A name is not an ID.','Create three real virtax networks with example lease times.','Isolated controller'],
+ready:[dup?'Two networks share a name.':'Inspect the leases.','Review expiry and ownership before removing any network.','Review by ID'],
+planned:[n===1?'One candidate remains.':n+' removal candidates.',n?'Only expired, lab-owned IDs without a hold are selected.':'No eligible networks. Review again after expiry.',n+' selected'],
+held:['A hold arrived.','The last candidate changed after review. Check the original plan again.','Original plan · '+n+' IDs'],
+stale:['Cleanup blocked.','One ID changed. The entire plan stopped before the first removal.','0 removed'],
+verified:['Cleanup verified.',s.removed.length+' removed. All '+r.length+' remaining IDs match the expected inventory.','Receipt ready'],
+partial:['Partially applied.','Review the control log before resetting.','Stopped'],uncertain:['Verification incomplete.','Inspect the controller before continuing.','Stopped']}[k]
+$('phase').textContent=k.toUpperCase();$('title').textContent=copy[0];$('sub').textContent=copy[1];$('hint').textContent=copy[2];$('count').textContent=r.length+' NETWORKS'
+$('new').hidden=!['empty','ready','stale'].includes(k)||r.length>=24
+$('list').innerHTML=r.map((x,i)=>{
+let m=Math.round((Number(x.labels.until)-Date.now()/1000)/60),c=color(x)
+return '<div tabindex="0" class="row '+(p.includes(x.id)?'pick':'')+'" title="'+esc(x.id)+'"><span class="badge" style="color:'+c+'">'+(i+1)+'</span><div>'+esc(x.name)+'<small>'+esc(x.labels.team)+' · #'+esc(x.id.slice(-6))+'</small></div><small>'+(isFinite(m)?Math.abs(m)+'m '+(m>0?'left':'ago'):'—')+'</small><span class="pill" style="color:'+c+'">'+esc(x.status.toUpperCase())+'</span></div>'}).join('')||'<div class="empty">No networks in this lab.<p style="margin-top:.7em">Start the example or add a lease of your own.</p></div>'
+let svg='<defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#234552"/></pattern><linearGradient id="beam"><stop stop-color="#5af5cc" stop-opacity=".04"/><stop offset="1" stop-color="#5af5cc" stop-opacity=".28"/></linearGradient></defs><rect width="500" height="380" fill="url(#grid)"/><g transform="translate(250 190)" stroke="#35606a" fill="none">'
+for(let d of [36,75,115,157])svg+='<circle r="'+d+'"/>'
+for(let i=0;i<120;i++)svg+='<path transform="rotate('+i*3+')" d="M0 -162v'+(i%5?4:10)+'"/>'
+svg+='<path d="M-185 0H185M0 -174V174" stroke-dasharray="4 6"/><path d="M0 0L45 -150A157 157 0 0 1 140 -71Z" fill="url(#beam)" stroke="none"/><path d="M0 0L140 -71" stroke="#64cdb9"/><circle r="5" fill="#a3ffeb"/></g>'
+r.forEach((x,i)=>{let [a,b]=({Atlas:[151,121],Orbit:[340,154],Lima:[213,285]})[x.labels.team]||[48+i%6*78,70+Math.floor(i/6)*80],c=color(x)
+svg+='<g id="node'+i+'" transform="translate('+a+' '+b+')" fill="'+c+'"><circle r="25" opacity=".12"/><circle r="16" stroke="'+c+'" fill="#0b202a"/><text text-anchor="middle" y="5" font-family="Consolas" font-weight="bold">'+(i+1)+'</text><rect x="-39" y="24" width="78" height="22" rx="5" fill="#091924"/><text text-anchor="middle" y="40" font-family="Consolas" font-size="15">#'+esc(x.id.slice(-6))+'</text></g>'})
+$('map').innerHTML=svg
+document.querySelectorAll('.row').forEach((e,i)=>{e.onmouseenter=e.onfocus=()=>$('node'+i).firstChild.setAttribute('opacity','.6');e.onmouseleave=e.onblur=()=>$('node'+i).firstChild.setAttribute('opacity','.12')})
+$('log').innerHTML=s.events.slice(-3).map(e=>'<article><small>'+esc(e.t)+'　<strong>'+esc(e.op)+'</strong></small><div>'+esc(e.detail)+'</div></article>').join('')||'<article>Waiting for the first operation.</article>'
+$('buttons').replaceChildren()
+function btn(id,t,cls='main'){let el=document.createElement('button');el.id=id;el.className=cls;el.textContent=t;el.onclick=id==='receipt'?save:()=>act(id);$('buttons').append(el)}
+if(k==='empty')btn('seed','Create demo leases →')
+if(['ready','stale'].includes(k)||k==='planned'&&!n)btn('plan',k==='ready'?'Review leases →':'Review again →')
+if(k==='planned'&&n>1)btn('hold','Add hold','')
+if(n)btn('apply',k==='held'?'Check & apply':'Apply plan','warn')
+if(k==='verified')btn('receipt','Download receipt ↓')
+document.body.dataset.stage=k
+}
+function save(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s.proof,null,2)],{type:'application/json'}));a.download='Lowtide-'+s.proof.run+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+async function act(action,data={}){
+if(busy)return;busy=true;$('error').textContent='';document.querySelectorAll('button').forEach(b=>b.disabled=true);$('phase').textContent='WORKING…'
+try{let res=await fetch('/control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,token:s.token||'',...data})});let ans=await res.json();if(ans.error)throw Error(ans.error);s=ans;render()}catch(e){$('error').textContent=e.message;$('phase').textContent='REFRESH REQUIRED';document.body.dataset.stage='error'}finally{busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false)}}
+$('reset').onclick=()=>{if(confirm('Discard this isolated lab and start over?'))act('reset')}
+$('new').onclick=()=>dialog.showModal()
+document.querySelector('form').onsubmit=e=>{e.preventDefault();dialog.close();act('create',{name:$('name').value,minutes:Number($('minutes').value)})}
+act('state')
+</script></html>

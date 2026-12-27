@@ -1,0 +1,120 @@
+{
+  "run": "79fe74c3",
+  "source": "virtax-control + vx",
+  "created": [
+    {
+      "id": "net_b19241f5b7e3ce0d4ec2",
+      "labels": {
+        "managed": "lowtide",
+        "team": "Atlas",
+        "until": "1798350319"
+      },
+      "made": "2026-12-27T06:45:19.144836285Z",
+      "name": "preview-42",
+      "tags": []
+    },
+    {
+      "id": "net_4dda96059ea0420dfac6",
+      "labels": {
+        "managed": "lowtide",
+        "team": "Orbit",
+        "until": "1798361119"
+      },
+      "made": "2026-12-27T06:45:19.149412385Z",
+      "name": "preview-42",
+      "tags": []
+    },
+    {
+      "id": "net_8d40730df4053af9e987",
+      "labels": {
+        "managed": "lowtide",
+        "team": "Lima",
+        "until": "1798352719"
+      },
+      "made": "2026-12-27T06:45:19.153671885Z",
+      "name": "preview-17",
+      "tags": []
+    }
+  ],
+  "removed": [
+    "net_b19241f5b7e3ce0d4ec2"
+  ],
+  "retained": [
+    {
+      "id": "net_4dda96059ea0420dfac6",
+      "labels": {
+        "managed": "lowtide",
+        "team": "Orbit",
+        "until": "1798361119"
+      },
+      "made": "2026-12-27T06:45:19.149412385Z",
+      "name": "preview-42",
+      "tags": []
+    },
+    {
+      "id": "net_8d40730df4053af9e987",
+      "labels": {
+        "managed": "lowtide",
+        "team": "Lima",
+        "until": "1798352719"
+      },
+      "made": "2026-12-27T06:45:19.153671885Z",
+      "name": "preview-17",
+      "tags": [
+        "hold"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "op": "CREATE",
+      "detail": "preview-42 / 0d4ec2",
+      "t": "06:45:19"
+    },
+    {
+      "op": "CREATE",
+      "detail": "preview-42 / 0dfac6",
+      "t": "06:45:19"
+    },
+    {
+      "op": "CREATE",
+      "detail": "preview-17 / f9e987",
+      "t": "06:45:19"
+    },
+    {
+      "op": "PLAN",
+      "detail": "2 eligible / 3 total",
+      "t": "06:45:27"
+    },
+    {
+      "op": "UPDATE",
+      "detail": "f9e987 / hold added",
+      "t": "06:45:32"
+    },
+    {
+      "op": "BLOCK",
+      "detail": "f9e987 changed / 0 removed",
+      "t": "06:45:39"
+    },
+    {
+      "op": "PLAN",
+      "detail": "1 eligible / 3 total",
+      "t": "06:45:45"
+    },
+    {
+      "op": "CHECK",
+      "detail": "All candidates unchanged",
+      "t": "06:45:50"
+    },
+    {
+      "op": "REMOVE",
+      "detail": "Exact ID / 0d4ec2",
+      "t": "06:45:50"
+    },
+    {
+      "op": "VERIFY",
+      "detail": "1 removed / 2 retained",
+      "t": "06:45:50"
+    }
+  ]
+}
